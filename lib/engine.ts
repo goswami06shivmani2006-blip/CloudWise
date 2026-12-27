@@ -51,7 +51,7 @@ export function estimate(w: Workload) {
   ];
   const fixedPeakInstances = largeN;
   const needed = w.traffic.map((r)=>Math.max(SYSTEM.minimumInstances,ceil(r/(p.small.capacity*SYSTEM.targetUtilisation))));
-  let active = SYSTEM.minimumInstances, breaches:number[]=[];
+  let active: number = SYSTEM.minimumInstances, breaches: number[] = [];
   const scaled:number[]=[];
   for (let h=0;h<24;h++) {
     // A scale-up requested this hour is available in the next hour.
