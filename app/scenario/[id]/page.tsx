@@ -1,0 +1,11 @@
+"use client";
+import {useEffect,useState} from "react";
+import Link from "next/link";
+const fmt=(n:number)=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+export default function Scenario({params}:{params:Promise<{id:string}>}){
+ const [data,setData]=useState<any>(null),[error,setError]=useState("");
+ useEffect(()=>{params.then(({id})=>fetch("/api/scenarios/"+id).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error);setData(d)}).catch(e=>setError(e.message)))},[params]);
+ if(error)return <main className="shell"><p>{error}</p><Link href="/">Back</Link></main>;
+ if(!data)return <main className="shell">Loading scenario…</main>;
+ return <main className="shell"><header className="top"><div><div className="eyebrow">SHAREABLE CLOUDWISE SCENARIO</div><h1>{data.name}</h1><p>Created {new Date(data.created_at).toLocaleString()}</p></div><Link href="/">← Calculator</Link></header><section className="panel"><h2>Workload inputs</h2><p>Users: {data.workload.users} · Storage: {data.workload.storageGb} GB · Data out: {data.workload.dataOutGb} GB</p><p>OS control: {data.workload.needsOsControl?"Required":"Not required"} · Campus data: {data.workload.dataOnCampus?"Required":"Not required"}</p><h2>Recommendation</h2><p><b>{data.result.recommendation.serviceModel}</b> — {data.result.recommendation.serviceReason}</p><p><b>{data.result.recommendation.deploymentModel}</b> — {data.result.recommendation.deploymentReason}</p><h2>Monthly cost comparison</h2><div className="tableWrap"><table><thead><tr><th>Option</th><th>Compute</th><th>Storage</th><th>Transfer</th><th>Total</th></tr></thead><tbody>{data.result.breakdown.map((x:any)=><tr key={x.name}><td>{x.name}</td><td>{fmt(x.compute)}</td><td>{fmt(x.storage)}</td><td>{fmt(x.transfer)}</td><td className="total">{fmt(x.total)}</td></tr>)}</tbody></table></div><h2>Elasticity result</h2><p>Waste: {data.result.simulator.overProvisioningWastePct}% · Savings: {fmt(data.result.simulator.moneySaved)} · SLA breach hours: {data.result.simulator.slaBreachHours.join(", ")||"None"}</p></section></main>
+}
