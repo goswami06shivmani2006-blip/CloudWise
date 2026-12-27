@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CloudWise — Problem 2
 
 **Project overview:** CloudWise recommends cloud service and deployment models, compares simulated monthly costs, and models 24-hour elastic scaling.
@@ -74,3 +75,6 @@ Example request:
 
 ## 8. Declaration
 This project is a starter implementation. Review, test, customise, and understand every part before submitting. Declare the AI tools you used in accordance with the hackathon rules. Replace all placeholders with your own information and ensure your submission accurately describes your own work.
+=======
+# CloudWise
+>>>>>>> 63ae144ce6396f9bf148b779d37eb61f49ad3d0e
